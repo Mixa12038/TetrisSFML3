@@ -1,0 +1,102 @@
+Сборка
+bash
+
+git clone https://github.com/ВАШ_ЛОГИН/tetris-sfml3.git
+cd tetris-sfml3
+
+mkdir build && cd build
+cmake ..
+cmake --build . -j4
+./TetrisSFML3
+
+    Примечание: при первой сборке CMake автоматически скачает SFML 3.1.0 с GitHub через FetchContent. Это займёт несколько минут и потребует интернет.
+
+Сборка на Windows (MSVC)
+bash
+
+mkdir build && cd build
+cmake ..
+cmake --build . --config Release
+Release\TetrisSFML3.exe
+
+
+# Tetris SFML3
+
+Тетрис на C++ с использованием **SFML 3.1.0**. Проект включает полноценное меню, таблицу лидеров, смену языка (русский/английский), выбор скорости, паузу, анимацию исчезновения рядов и анимированный фон в меню.
+
+![Tetris](https://img.shields.io/badge/C%2B%2B-17-blue) ![SFML](https://img.shields.io/badge/SFML-3.1.0-green) ![License](https://img.shields.io/badge/license-MIT-lightgrey)
+
+---
+
+## Возможности
+
+- **Главное меню** с анимированным фоном (падающие полупрозрачные фигуры)
+- **Таблица лидеров** — топ-10 результатов, сохраняется в `leaderboard.txt`
+- **Выбор языка** — русский / English (переключается всё меню и игровые тексты)
+- **Выбор скорости** — Медленно / Нормально / Быстро / Очень быстро
+- **Пауза** — P или Esc во время игры, Q — выход в меню
+- **Превью следующей фигуры** — панель справа от игрового поля
+- **Ограничение повторов** — одна фигура не может выпасть более 3 раз подряд
+- **Анимация исчезновения рядов** — плавное затухание перед удалением
+- **Ввод никнейма** после проигрыша — поддержка латиницы и кириллицы
+- **Wall kick** при вращении фигур — вращение у стенок работает корректно
+
+---
+
+## Управление
+
+### В меню
+| Клавиша | Действие |
+|---|---|
+| ↑ / ↓ | Навигация по пунктам |
+| Enter | Выбрать пункт |
+| Esc | Назад (в подменю) |
+
+### В игре
+| Клавиша | Действие |
+|---|---|
+| ← / → | Движение фигуры влево/вправо |
+| ↓ | Ускорить падение |
+| ↑ | Вращение фигуры |
+| Space | Мгновенное падение (hard drop) |
+| P / Esc | Пауза |
+| Q (на паузе) | Выход в главное меню |
+
+---
+
+## Требования
+
+- **Компилятор C++17** (GCC 9+, Clang 10+, MSVC 2019+)
+- **CMake 3.28+**
+- **Git** (для автоматической загрузки SFML через `FetchContent`)
+- **Linux**: X11, OpenGL, FreeType и другие зависимости SFML
+
+### Установка зависимостей (Ubuntu/Debian)
+
+```bash
+sudo apt install build-essential cmake git \
+    libx11-dev libxrandr-dev libxcursor-dev libxi-dev \
+    libudev-dev libgl1-mesa-dev libfreetype-dev \
+    libflac-dev libvorbis-dev libopenal-dev 
+
+
+
+    sudo dnf install gcc-c++ cmake git \
+    libX11-devel libXrandr-devel libXcursor-devel libXi-devel \
+    systemd-devel mesa-libGL-devel freetype-devel \
+    flac-devel libvorbis-devel openal-soft-devel
+
+    Шрифт
+
+Для отображения текста (особенно кириллицы) нужен TTF-шрифт. Положите его в assets/font.ttf.
+
+Рекомендуемые шрифты (свободные, с поддержкой кириллицы):
+
+    DejaVu Sans — обычно предустановлен в Linux
+
+    Noto Sans — свободный шрифт от Google
+
+Если файл assets/font.ttf отсутствует, игра попытается найти системный шрифт (Arial в Windows, DejaVuSans в Linux). Без шрифта текст не отрисуется.
+
+
+
