@@ -1,7 +1,7 @@
 #include "TetrisGame.hpp"
 
 int main() {
-    tetris::TetrisGame game;
+    TetrisGame game;
     game.run();
     return 0;
 }
