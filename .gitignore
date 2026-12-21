@@ -1,18 +1,55 @@
-# CMake build directory
+# ===== Сборка CMake =====
 build/
 cmake-build-*/
-
-# CMake generated files
-CMakeCache.txt
+out/
+cmake-build-debug/
+cmake-build-release/
 CMakeFiles/
+CMakeCache.txt
 cmake_install.cmake
 Makefile
-_deps/
+*.cmake
+!CMakeLists.txt
 
-# Compiled artifacts
+# ===== Артефакты компиляции =====
 *.o
 *.obj
 *.a
+*.lib
 *.so
+*.so.*
+*.dll
+*.dylib
 *.exe
 *.out
+*.app/
+
+# ===== FetchContent / зависимости =====
+_deps/
+build/_deps/
+
+# ===== IDE =====
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.project
+.cproject
+.settings/
+
+# ===== ОС =====
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ===== Рантайм-данные игры =====
+leaderboard.txt
+*.log
+
+# ===== Прочее =====
+*.user
+*.suo
+*.pdb
+*.ilk
+*.idb
